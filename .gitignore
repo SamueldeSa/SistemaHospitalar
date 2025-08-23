@@ -1,0 +1,28 @@
+# Visual Studio / .NET / C#
+
+# Pastas do Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Pastas de build
+bin/
+obj/
+Debug/
+Release/
+
+# Arquivos temporários
+*.log
+*.cache
+*.tmp
+*.dbmdl
+*.bak
+*.ldb
+
+# Configurações locais
+launchSettings.json
+
+# Pacotes baixados
+*.nupkg
+*.snupkg
