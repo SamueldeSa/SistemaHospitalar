@@ -6,7 +6,7 @@
         public DateTime DataHora { get; set; }
         public String? Observacoes { get; set; }
 
-        //Relacionamentos
+        
         public int PacienteId { get; set; }
         public Paciente? Paciente { get; set; }
 

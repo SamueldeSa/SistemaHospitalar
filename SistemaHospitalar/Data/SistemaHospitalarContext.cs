@@ -67,11 +67,11 @@ namespace SistemaHospitalar.Data
                  .HasMaxLength(20);
 
                 e.HasIndex(m => m.Crm)
-                 .IsUnique();                           // CRM único
+                 .IsUnique();                           
             });
 
 
-            // ---------- USUARIO (login) ----------
+            
             modelBuilder.Entity<Usuario>(e =>
             {
                 e.ToTable("Usuarios");
@@ -87,18 +87,18 @@ namespace SistemaHospitalar.Data
 
                 e.Property(u => u.SenhaHash)
                  .IsRequired()
-                 .HasMaxLength(200);                    // hash é um texto longo
+                 .HasMaxLength(200);                    
 
                 e.Property(u => u.Perfil)
                  .IsRequired()
                  .HasMaxLength(30)
-                 .HasDefaultValue("Paciente");          // valor padrão no banco (opcional)
+                 .HasDefaultValue("Paciente");          
 
                 e.HasIndex(u => u.Email)
-                 .IsUnique();                           // Email único
+                 .IsUnique();                           
             });
 
-            // ---------- CONSULTA ----------
+            
             modelBuilder.Entity<Consulta>(e =>
             {
                 e.ToTable("Consultas");
@@ -110,17 +110,17 @@ namespace SistemaHospitalar.Data
                 e.Property(c => c.Observacoes)
                  .HasMaxLength(500);
 
-                // FK para Paciente
+                
                 e.HasOne(c => c.Paciente)
-                 .WithMany()                            // sem coleção na entidade Paciente (pode adicionar depois)
+                 .WithMany()                                
                  .HasForeignKey(c => c.PacienteId)
-                 .OnDelete(DeleteBehavior.Restrict);    // impede excluir Paciente se houver Consultas
+                 .OnDelete(DeleteBehavior.Restrict);        
 
-                // FK para Medico
+                    
                 e.HasOne(c => c.Medico)
                  .WithMany()
                  .HasForeignKey(c => c.MedicoId)
-                 .OnDelete(DeleteBehavior.Restrict);    // impede excluir Medico se houver Consultas
+                 .OnDelete(DeleteBehavior.Restrict);        
             });
 
             base.OnModelCreating(modelBuilder);

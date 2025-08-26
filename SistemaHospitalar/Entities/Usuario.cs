@@ -6,6 +6,6 @@
         public string Nome { get; set; } = default!;
         public string Email { get; set; } = default!;
         public string SenhaHash { get; set; } = default!;
-        public string Perfil {  get; set; } = "Paciente"; //Admin, paciente e medico
+        public string Perfil {  get; set; } = "Paciente"; 
     }
 }
